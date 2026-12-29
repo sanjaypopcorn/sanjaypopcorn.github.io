@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,22 +11,30 @@
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-1RFCB3RMDE"></script>
     <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
 
-    gtag('config', 'G-1RFCB3RMDE');
+        gtag('config', 'G-1RFCB3RMDE');
     </script>
 </head>
+
 <body>
-    <div class="last-updated">Last updated: November 15, 2026</div> <!-- Update this date when you update the calculator --> 
+    <nav class="site-tabs" aria-label="Tools">
+        <div class="site-tabs__inner">
+            <a href="index.html" class="site-tab site-tab--active" aria-current="page">Load &amp; Trim</a>
+            <a href="navlog/index.html" class="site-tab">NavLog</a>
+        </div>
+    </nav>
+    <div class="last-updated">Last updated: December 29, 2026</div>
+    <!-- Update this date when you update the calculator -->
     <div class="container">
         <h1>Load and Trim Calculator</h1>
         <div>
             <label for="aircraft-select">Select Aircraft</label>
             <select id="aircraft-select">
                 <option value="">--Select an Aircraft--</option>
-        
+
                 <!-- <optgroup label="P-Mentor">
                     <option value="VT-RFH">VT-RFH</option>
                     <option value="VT-RFI">VT-RFI</option>
@@ -38,7 +47,7 @@
                     <option value="VT-RFR">VT-RFR</option>
                     <option value="VT-RFS">VT-RFS</option>
                 </optgroup> -->
-                
+
                 <!-- <optgroup label="P2008JC"> P2008JC
                     <option value="VT-RIA">VT-RIA (RIP)</option>
                     <option value="VT-RIB">VT-RIB</option>
@@ -60,14 +69,14 @@
                     <option value="VT-RFF">VT-RFF</option>
                     <option value="VT-RBH">VT-RBH</option>
                 </optgroup> -->
-                
+
                 <optgroup label="Cessna"> <!-- Cessna -->
                     <option value="VT-AGN">VT-AGN</option>
                     <option value="VT-AGO">VT-AGO</option>
                     <option value="VT-AGQ">VT-AGQ</option>
                     <option value="VT-CAQ">VT-CAQ</option>
                     <option value="VT-CAY">VT-CAY</option>
-                </optgroup>    
+                </optgroup>
 
                 <optgroup label="P2010">
                     <option value="VT-XID">VT-XID</option>
@@ -84,7 +93,7 @@
 
             </select>
         </div>
-        
+
 
         <div>
             <label for="pilot-weight">Pilot Weight (kgs)</label>
@@ -113,8 +122,8 @@
                 <label for="baggage-weight">Baggage</label>
                 <input type="number" id="baggage-weight" placeholder="30 kgs">
             </div>
-        </div>        
-                
+        </div>
+
         <button id="calculate-button">Calculate</button>
 
         <h2>Results</h2>
@@ -148,40 +157,10 @@
                     <tr id="cgResult"></tr>
                 </tfoot>
             </table>
-        </div>        
+        </div>
     </div>
 
     <script src="script.js"></script>
-    <script>
-        (function () {
-            var countdownBanner = document.getElementById('countdown-banner');
-            var targetTime = Date.parse('2026-04-13T00:30:00Z');
-
-            function pad(value) {
-                return String(value).padStart(2, '0');
-            }
-
-            function updateCountdown() {
-                var remaining = targetTime - Date.now();
-
-                var totalSeconds = Math.floor(remaining / 1000);
-                var hours = Math.floor(totalSeconds / 3600);
-                var minutes = Math.floor((totalSeconds % 3600) / 60);
-                var seconds = totalSeconds % 60;
-
-                countdownBanner.textContent = pad(hours) + ':' + pad(minutes) + ':' + pad(seconds);
-                return true;
-            }
-
-            if (updateCountdown()) {
-                var countdownInterval = setInterval(function () {
-                    if (!updateCountdown()) {
-                        clearInterval(countdownInterval);
-                    }
-                }, 1000);
-            }
-        }());
-    </script>
     <!-- <div style="text-align: center; padding: 20px; background-color: #1C1C1E; margin-top: 40px;">
     <h3>🎁 Support This Tool</h3>
     <p>If this load & trim calculator has helped you, consider buying me a coffee ☕</p>
@@ -195,8 +174,10 @@
     <p>Thank you! 🙏</p>
     </div> -->
     <footer class="footer">
-        <p>Created by <a href="https://instagram.com/sanjaypopcorn" target="_blank">Sanjay Singh</a> | 
-        <a href="mailto:sanjay160403@gmail.com?subject=Load and Trim Calculator Inquiry">Contact</a></p>
-    </footer>    
+        <p>Created by <a href="https://instagram.com/sanjaypopcorn" target="_blank">Sanjay Singh</a> |
+            <a href="mailto:sanjay160403@gmail.com?subject=Load and Trim Calculator Inquiry">Contact</a>
+        </p>
+    </footer>
 </body>
+
 </html>

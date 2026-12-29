@@ -1,0 +1,952 @@
+/* Scoped styles for NavLog Calculator page */
+.navlog-page {
+    --nl-bg: #111820;
+    --nl-card: #18222d;
+    --nl-card-elev: #1f2b38;
+    --nl-surface: #22303f;
+    --nl-found: #151e27;
+    --nl-border: #2f3f50;
+    --nl-input-border: #3c4f63;
+    --nl-text: #f3f6f9;
+    --nl-muted: #94a3b5;
+    --nl-accent: #ff6b2c;
+    --nl-accent-soft: rgba(255, 107, 44, 0.14);
+    --nl-air: #38bdf8;
+    --nl-caution: #f59e0b;
+    --nl-out: #ef4444;
+    --nl-btn-bg: #263443;
+    --nl-btn-hover: #314355;
+
+    background-color: var(--nl-bg);
+    color: var(--nl-text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.navlog-page *,
+.navlog-page *::before,
+.navlog-page *::after {
+    box-sizing: border-box;
+}
+
+/* Override global styles.css form defaults on this page */
+.navlog-page input,
+.navlog-page button {
+    margin-bottom: 0;
+    font-family: inherit;
+}
+
+.navlog-page input[type="checkbox"] {
+    width: 18px;
+}
+
+.navlog {
+    flex: 1;
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 16px 16px 40px;
+}
+
+/* Header */
+.navlog__head {
+    margin-bottom: 16px;
+}
+
+.navlog__title {
+    margin: 0 0 4px;
+    text-align: left;
+    font-size: 1.7rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--nl-text);
+}
+
+.navlog__title-short {
+    display: none;
+}
+
+.navlog__subtitle {
+    margin: 0;
+    color: var(--nl-muted);
+    font-size: 0.95rem;
+}
+
+/* Toolbar */
+.navlog__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.navlog__opts {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 18px;
+}
+
+.navlog__ias--sub {
+    color: var(--nl-muted);
+    font-size: 0.9rem;
+}
+
+.navlog__units {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--nl-border);
+    border-radius: 6px;
+    overflow: hidden;
+    background-color: var(--nl-found);
+}
+
+.navlog-page .navlog__unit-btn {
+    width: auto;
+    min-width: 42px;
+    padding: 5px 11px;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    color: var(--nl-muted);
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.navlog-page .navlog__unit-btn:hover {
+    color: var(--nl-text);
+}
+
+.navlog-page .navlog__unit-btn--active {
+    background-color: var(--nl-accent);
+    color: #fff;
+}
+
+.navlog-page .navlog__unit-btn:focus-visible {
+    outline: 2px solid var(--nl-accent);
+    outline-offset: -2px;
+}
+
+.navlog__ias {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    user-select: none;
+    color: var(--nl-text);
+    font-size: 0.95rem;
+    line-height: 1.3;
+}
+
+.navlog__ias input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    padding: 0;
+    accent-color: var(--nl-text);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.navlog__ias-label {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px;
+}
+
+.navlog__ias-note {
+    font-size: 0.82rem;
+    color: var(--nl-muted);
+}
+
+.navlog__actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.navlog-page .navlog__btn {
+    width: auto;
+    background-color: var(--nl-btn-bg);
+    color: var(--nl-text);
+    border: 1px solid var(--nl-border);
+    border-radius: 6px;
+    padding: 9px 18px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.navlog__btn:hover {
+    background-color: var(--nl-btn-hover);
+    border-color: #465a6e;
+}
+
+.navlog__btn:focus-visible,
+.navlog__add:focus-visible,
+.navlog__dots:focus-visible {
+    outline: 2px solid var(--nl-accent);
+    outline-offset: 2px;
+}
+
+.navlog__file {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.navlog__status {
+    margin: 0 0 12px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 0.875rem;
+    background-color: var(--nl-card-elev);
+    border: 1px solid var(--nl-border);
+    color: var(--nl-text);
+}
+
+.navlog__status--error {
+    border-color: var(--nl-out);
+    color: #fecaca;
+}
+
+/* Sheet card */
+.navlog__sheet {
+    background-color: var(--nl-card);
+    border: 1px solid var(--nl-border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.navlog__scroll {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.navlog__table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-variant-numeric: tabular-nums;
+    font-size: 0.875rem;
+}
+
+/* Group headers & column headers */
+.navlog__groups th {
+    text-align: left;
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--nl-text);
+    padding: 10px 6px 3px;
+    white-space: nowrap;
+    background-color: var(--nl-found);
+    border-bottom: none;
+}
+
+.navlog__heads th {
+    text-align: center;
+    vertical-align: bottom;
+    font-size: 0.7rem;
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--nl-muted);
+    padding: 3px 3px 8px;
+    background-color: var(--nl-found);
+    border-bottom: 1px solid var(--nl-border);
+    white-space: normal;
+}
+
+.navlog__heads th.navlog__name {
+    text-align: left;
+    padding-left: 10px;
+}
+
+.navlog__heads small {
+    display: block;
+    font-size: 0.68rem;
+    color: var(--nl-muted);
+}
+
+.navlog__grp-sep {
+    border-left: 1px solid var(--nl-border);
+}
+
+/* Sticky Check point column */
+.navlog__name {
+    position: sticky;
+    inset-inline-start: 0;
+    z-index: 2;
+    width: 112px;
+    min-width: 112px;
+    max-width: 112px;
+    background-color: var(--nl-card);
+    padding: 5px 6px 5px 10px;
+    transition: box-shadow 0.15s ease;
+}
+
+thead .navlog__name {
+    z-index: 3;
+    background-color: var(--nl-found);
+}
+
+.navlog__scroll--moved .navlog__name {
+    box-shadow: 6px 0 12px -6px rgba(0, 0, 0, 0.55);
+}
+
+/* Body cells */
+.navlog__table tbody td {
+    padding: 5px 3px;
+    border-bottom: 1px solid rgba(47, 63, 80, 0.65);
+    vertical-align: middle;
+    text-align: center;
+    background-color: var(--nl-card);
+}
+
+.navlog__table tbody tr.navlog__start td {
+    padding-top: 7px;
+    padding-bottom: 7px;
+    background-color: var(--nl-card);
+}
+
+.navlog__fob-label {
+    text-align: right !important;
+    padding-right: 8px !important;
+    color: var(--nl-muted);
+    font-size: 0.78rem;
+    white-space: nowrap;
+}
+
+/* Inputs — compact E6BX proportions */
+.navlog-page .navlog__in {
+    display: block;
+    width: 46px;
+    min-width: 0;
+    max-width: 56px;
+    height: 30px;
+    margin: 0 auto;
+    padding: 3px 4px;
+    border: 1px solid var(--nl-input-border);
+    border-radius: 4px;
+    background-color: var(--nl-card);
+    color: var(--nl-text);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.navlog-page .navlog__in[data-key="alt"] {
+    width: 54px;
+}
+
+.navlog-page .navlog__in[data-key="oat"],
+.navlog-page .navlog__in[data-key="ws"],
+.navlog-page .navlog__in[data-key="dev"] {
+    width: 42px;
+}
+
+.navlog-page .navlog__in[data-key="tas"],
+.navlog-page .navlog__in[data-key="dist"],
+.navlog-page #fob-input {
+    width: 48px;
+}
+
+.navlog-page .navlog__in::placeholder {
+    color: #7c8d9e;
+    font-weight: 400;
+    opacity: 1;
+}
+
+.navlog-page .navlog__in--auto::placeholder {
+    color: #7dd3fc;
+    font-weight: 600;
+    opacity: 1;
+}
+
+.navlog__est {
+    display: block;
+    margin-top: 2px;
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: lowercase;
+    color: var(--nl-caution);
+    line-height: 1;
+}
+
+.navlog-page .navlog__in:focus {
+    border-color: var(--nl-accent);
+    background-color: var(--nl-surface);
+    box-shadow: 0 0 0 1px var(--nl-accent);
+}
+
+.navlog-page .navlog__in--cpn {
+    width: 100%;
+    max-width: 96px;
+    margin: 0;
+    text-align: left;
+    padding: 3px 7px;
+    text-transform: none;
+}
+
+/* Calculated output cells */
+.navlog__found {
+    background-color: var(--nl-found) !important;
+    color: var(--nl-text);
+    font-weight: 700;
+    min-width: 38px;
+    white-space: nowrap;
+    padding-left: 4px !important;
+    padding-right: 4px !important;
+}
+
+.navlog__found--steer {
+    font-size: 0.96rem;
+    letter-spacing: 0.01em;
+}
+
+.navlog__val {
+    display: block;
+    line-height: 1.15;
+}
+
+/* Warning / Error dot chips */
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 2px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    line-height: 1.1;
+    white-space: nowrap;
+}
+
+.chip::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.chip--caution {
+    color: var(--nl-text);
+}
+
+.chip--caution::before {
+    background-color: var(--nl-caution);
+}
+
+.chip--out {
+    color: #fecaca;
+}
+
+.chip--out::before {
+    background-color: var(--nl-out);
+}
+
+.chip--noh {
+    margin-top: 0;
+    color: var(--nl-text);
+}
+
+.chip--noh::before {
+    background-color: var(--nl-out);
+}
+
+/* Row action dots */
+.navlog__act {
+    width: 38px;
+    min-width: 38px;
+    padding: 4px 6px !important;
+    background-color: var(--nl-found) !important;
+}
+
+.navlog-page .navlog__dots {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border-radius: 50%;
+    border: none;
+    background-color: var(--nl-btn-bg);
+    color: var(--nl-text);
+    font-size: 1rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.navlog__dots:hover {
+    background-color: var(--nl-btn-hover);
+}
+
+/* Total row */
+.navlog__table tbody tr.navlog__total td {
+    background-color: var(--nl-found);
+    font-weight: 700;
+    padding: 10px 6px;
+    border-bottom: none;
+    border-top: 1px solid var(--nl-border);
+}
+
+.navlog__table tbody tr.navlog__total td.navlog__name {
+    text-align: left;
+    padding-left: 10px;
+    background-color: var(--nl-found);
+}
+
+/* Add New Line bar */
+.navlog__foot {
+    padding: 10px 12px 12px;
+    background-color: var(--nl-card);
+    border-top: 1px solid rgba(47, 63, 80, 0.65);
+}
+
+.navlog__add {
+    display: block;
+    width: 100%;
+    padding: 10px 16px;
+    border-radius: 6px;
+    border: 1px solid var(--nl-border);
+    background-color: var(--nl-btn-bg);
+    color: var(--nl-text);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.navlog__add:hover {
+    background-color: var(--nl-btn-hover);
+}
+
+/* Floating row action popover menu */
+.navlog__menu {
+    position: fixed;
+    z-index: 100;
+    min-width: 175px;
+    background-color: var(--nl-card-elev);
+    border: 1px solid var(--nl-border);
+    border-radius: 8px;
+    padding: 4px 0;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+}
+
+.navlog__menu button {
+    display: block;
+    width: 100%;
+    padding: 9px 14px;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    color: var(--nl-text);
+    font-size: 0.875rem;
+    font-weight: 400;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.12s ease;
+}
+
+.navlog__menu button:hover:not(:disabled) {
+    background-color: var(--nl-surface);
+}
+
+.navlog__menu button:disabled {
+    color: #64748b;
+    cursor: not-allowed;
+}
+
+/* Route summary & SVG card */
+.navlog-route {
+    background-color: var(--nl-card);
+    border: 1px solid var(--nl-border);
+    border-radius: 10px;
+    padding: 18px 20px 20px;
+}
+
+.navlog-route h2 {
+    margin: 0 0 14px;
+    text-align: left;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--nl-text);
+}
+
+.navlog-totals {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.navlog-tile {
+    border-top: 2px solid var(--nl-accent);
+    padding-top: 8px;
+    min-width: 0;
+}
+
+.navlog-tile__label {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--nl-muted);
+    margin-bottom: 2px;
+}
+
+.navlog-tile__value {
+    font-size: 1.55rem;
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--nl-accent);
+    font-variant-numeric: tabular-nums;
+}
+
+.navlog-tile__unit {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--nl-muted);
+    margin-left: 3px;
+}
+
+.navlog-tile__note {
+    margin-top: 3px;
+    font-size: 0.78rem;
+    color: var(--nl-muted);
+    min-height: 1em;
+}
+
+.navlog-plan {
+    border-top: 1px solid rgba(47, 63, 80, 0.7);
+    padding-top: 16px;
+    min-height: 80px;
+}
+
+.navlog-plan__empty {
+    margin: 20px 0;
+    text-align: center;
+    color: var(--nl-muted);
+    font-size: 0.9rem;
+}
+
+.navlog-plan svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 360px;
+}
+
+/* Footer */
+.navlog-footer {
+    background-color: var(--nl-bg);
+    border-top: 1px solid rgba(47, 63, 80, 0.6);
+    padding: 16px 12px;
+    width: 100%;
+}
+
+.navlog-footer p {
+    margin: 4px 0;
+}
+
+.navlog-disclaimer {
+    font-size: 0.78rem;
+    color: var(--nl-muted);
+}
+
+/* Hidden print sheet on screen */
+.navlog-paper {
+    display: none;
+}
+
+/* Mobile / tablet breakpoint (matches E6BX) */
+@media (max-width: 759.98px) {
+    .navlog {
+        padding: 14px 12px 28px;
+    }
+
+    .navlog__title {
+        font-size: 1.45rem;
+    }
+
+    .navlog__title-full {
+        display: none;
+    }
+
+    .navlog__title-short {
+        display: inline;
+    }
+
+    .navlog__subtitle {
+        font-size: 0.875rem;
+    }
+
+    .navlog__opts {
+        flex-basis: 100%;
+        gap: 10px 14px;
+    }
+
+    .navlog__ias {
+        flex-basis: auto;
+    }
+
+    .navlog__actions {
+        flex-basis: 100%;
+        width: 100%;
+        gap: 6px;
+    }
+
+    .navlog-page .navlog__btn {
+        flex: 1;
+        min-width: 0;
+        padding: 10px 4px;
+        font-size: 0.82rem;
+        text-align: center;
+    }
+
+    .navlog__name {
+        width: 96px;
+        min-width: 96px;
+        max-width: 96px;
+        padding-left: 8px;
+        padding-right: 6px;
+    }
+
+    .navlog-page .navlog__in--cpn {
+        max-width: 82px;
+        padding: 3px 6px;
+    }
+
+    .navlog-route {
+        padding: 16px 14px;
+    }
+
+    .navlog-totals {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .navlog-tile__value {
+        font-size: 1.35rem;
+    }
+}
+
+/* Coarse pointer / phone touch targets (compact, prevents iOS zoom) */
+@media (pointer: coarse) {
+    .navlog-page .navlog__in {
+        width: 52px;
+        max-width: 60px;
+        height: 34px;
+        font-size: 16px;
+    }
+
+    .navlog-page .navlog__in[data-key="alt"] {
+        width: 58px;
+    }
+
+    .navlog-page .navlog__in[data-key="oat"],
+    .navlog-page .navlog__in[data-key="ws"],
+    .navlog-page .navlog__in[data-key="dev"] {
+        width: 48px;
+    }
+
+    .navlog-page .navlog__in[data-key="tas"],
+    .navlog-page .navlog__in[data-key="dist"],
+    .navlog-page #fob-input {
+        width: 54px;
+    }
+
+    .navlog-page .navlog__in--cpn {
+        width: 100%;
+        max-width: 82px;
+    }
+}
+
+/* Print stylesheet */
+@media print {
+    @page {
+        size: landscape;
+        margin: 10mm;
+    }
+
+    html.navlog-on-paper body {
+        background: #fff !important;
+        color: #111 !important;
+        display: block !important;
+    }
+
+    html.navlog-on-paper .site-tabs,
+    html.navlog-on-paper .navlog,
+    html.navlog-on-paper .navlog__menu,
+    html.navlog-on-paper .navlog-footer {
+        display: none !important;
+    }
+
+    html.navlog-on-paper .navlog-paper {
+        display: block !important;
+        color: #111;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+        font-size: 10pt;
+    }
+
+    .paper__head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        border-bottom: 2px solid #111;
+        padding-bottom: 4mm;
+        margin-bottom: 3mm;
+    }
+
+    .paper__title {
+        font-size: 16pt;
+        font-weight: 700;
+        margin: 0;
+    }
+
+    .paper__route {
+        font-size: 11pt;
+        font-weight: 600;
+        color: #333;
+    }
+
+    .paper__brand {
+        font-size: 9pt;
+        color: #555;
+    }
+
+    .paper__meta {
+        display: flex;
+        gap: 8mm;
+        margin-bottom: 4mm;
+        font-size: 9.5pt;
+    }
+
+    .paper__meta span {
+        flex: 1;
+        border-bottom: 1px solid #666;
+        padding-bottom: 1mm;
+    }
+
+    .paper__table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 4mm;
+        font-size: 8.5pt;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .paper__table th,
+    .paper__table td {
+        border: 1px solid #777;
+        padding: 3px 4px;
+        text-align: center;
+    }
+
+    .paper__table thead th {
+        background: #f0f2f5 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        font-weight: 600;
+    }
+
+    .paper__table td.paper__left,
+    .paper__table th.paper__left {
+        text-align: left;
+    }
+
+    .paper__table td.paper__found {
+        font-weight: 700;
+        background: #f7f8fa !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .paper__table td.paper__write {
+        min-width: 14mm;
+    }
+
+    .paper__table tr.paper__total td {
+        font-weight: 700;
+        border-top: 2px solid #111;
+    }
+
+    .paper__bottom {
+        display: flex;
+        gap: 6mm;
+        align-items: stretch;
+        page-break-inside: avoid;
+    }
+
+    .paper__left-col {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .paper__totals {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 3mm;
+        margin-bottom: 3mm;
+    }
+
+    .paper__tile {
+        border-top: 2px solid #111;
+        padding-top: 1.5mm;
+    }
+
+    .paper__tile-label {
+        font-size: 7.5pt;
+        color: #555;
+    }
+
+    .paper__tile-value {
+        font-size: 13pt;
+        font-weight: 700;
+    }
+
+    .paper__tile-note {
+        font-size: 7.5pt;
+        color: #555;
+    }
+
+    .paper__svg svg {
+        display: block;
+        width: 100%;
+        height: auto;
+        max-height: 76mm;
+        border: 1px solid #ccc;
+        border-radius: 3px;
+    }
+
+    .paper__notes {
+        width: 78mm;
+        min-height: 72mm;
+        border: 1px solid #777;
+        padding: 2.5mm;
+        font-size: 8.5pt;
+        flex-shrink: 0;
+    }
+
+    .paper__notes-title {
+        font-weight: 700;
+        margin-bottom: 2mm;
+        color: #333;
+    }
+}

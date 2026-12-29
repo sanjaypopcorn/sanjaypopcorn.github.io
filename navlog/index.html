@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NavLog Calculator — VFR and IFR Flight Planner</title>
+    <link rel="icon" href="../favicon.png" type="image/png">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="navlog.css">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1RFCB3RMDE"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-1RFCB3RMDE');
+    </script>
+</head>
+
+<body class="navlog-page">
+    <nav class="site-tabs" aria-label="Tools">
+        <div class="site-tabs__inner">
+            <a href="../index.html" class="site-tab">Load &amp; Trim</a>
+            <a href="index.html" class="site-tab site-tab--active" aria-current="page">NavLog</a>
+        </div>
+    </nav>
+
+    <main class="navlog">
+        <header class="navlog__head">
+            <h1 class="navlog__title">
+                <span class="navlog__title-full">NavLog Calculator, VFR and IFR Flight Planner</span>
+                <span class="navlog__title-short">NavLog Calculator</span>
+            </h1>
+            <p class="navlog__subtitle">VFR &amp; IFR leg-by-leg navigation log with automatic carry-down and route plot
+            </p>
+        </header>
+
+        <div class="navlog__bar">
+            <div class="navlog__opts">
+                <label class="navlog__ias">
+                    <input type="checkbox" id="ias-toggle">
+                    <span class="navlog__ias-label">
+                        Calculate TAS using CAS
+                        <span class="navlog__ias-note" id="ias-note" hidden>from your handbook’s calibration table</span>
+                    </span>
+                </label>
+
+                <label class="navlog__ias">
+                    <input type="checkbox" id="poh-toggle">
+                    <span class="navlog__ias-label">Auto FF (C172S)</span>
+                </label>
+
+                <label class="navlog__ias navlog__ias--sub" id="interp-wrap" hidden>
+                    <input type="checkbox" id="ff-interp-toggle" checked>
+                    <span class="navlog__ias-label">
+                        Interpolate FF
+                        <span class="navlog__ias-note" id="interp-note">interpolated</span>
+                    </span>
+                </label>
+
+                <div class="navlog__units" role="group" aria-label="Fuel units">
+                    <button type="button" class="navlog__unit-btn navlog__unit-btn--active" id="unit-gal" aria-pressed="true">gal</button>
+                    <button type="button" class="navlog__unit-btn" id="unit-l" aria-pressed="false">L</button>
+                </div>
+            </div>
+
+            <div class="navlog__actions">
+                <button type="button" class="navlog__btn" id="btn-reverse">Reverse</button>
+                <button type="button" class="navlog__btn" id="btn-save">Save</button>
+                <button type="button" class="navlog__btn" id="btn-load">Load</button>
+                <button type="button" class="navlog__btn" id="btn-print">Print</button>
+                <button type="button" class="navlog__btn" id="btn-reset">Reset</button>
+                <input class="navlog__file" id="file-input" type="file" accept=".e6bxnavlog" tabindex="-1"
+                    aria-hidden="true">
+            </div>
+        </div>
+
+        <p class="navlog__status" id="navlog-status" role="status" aria-live="polite" hidden></p>
+
+        <section class="navlog__sheet" aria-label="Navigation log table">
+            <div class="navlog__scroll" id="navlog-scroll">
+                <table class="navlog__table" id="navlog-table">
+                    <thead id="navlog-thead"></thead>
+                    <tbody id="navlog-tbody"></tbody>
+                </table>
+            </div>
+            <div class="navlog__foot">
+                <button type="button" class="navlog__add" id="btn-add-line">Add New Line</button>
+            </div>
+        </section>
+
+        <section class="navlog-route" aria-label="Route summary and diagram">
+            <h2>The route</h2>
+
+            <div class="navlog-totals">
+                <div class="navlog-tile">
+                    <span class="navlog-tile__label">Distance</span>
+                    <div class="navlog-tile__value" id="kpi-dist">—</div>
+                    <div class="navlog-tile__note" id="kpi-dist-note"></div>
+                </div>
+                <div class="navlog-tile">
+                    <span class="navlog-tile__label">Time</span>
+                    <div class="navlog-tile__value" id="kpi-time">—</div>
+                    <div class="navlog-tile__note" id="kpi-time-note"></div>
+                </div>
+                <div class="navlog-tile">
+                    <span class="navlog-tile__label">Fuel used</span>
+                    <div class="navlog-tile__value" id="kpi-fused">—</div>
+                    <div class="navlog-tile__note" id="kpi-fused-note"></div>
+                </div>
+                <div class="navlog-tile">
+                    <span class="navlog-tile__label">Fuel at the end</span>
+                    <div class="navlog-tile__value" id="kpi-frem">—</div>
+                    <div class="navlog-tile__note" id="kpi-frem-note"></div>
+                </div>
+            </div>
+
+            <div class="navlog-plan" id="navlog-plan">
+                <p class="navlog-plan__empty">Drawn once a line has its course, speed and distance.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Row popover menu -->
+    <div class="navlog__menu" id="row-menu" role="menu" hidden>
+        <button type="button" role="menuitem" data-action="insert">Insert a line above</button>
+        <button type="button" role="menuitem" data-action="up">Move up</button>
+        <button type="button" role="menuitem" data-action="down">Move down</button>
+        <button type="button" role="menuitem" data-action="delete">Delete this line</button>
+    </div>
+
+    <!-- Dedicated Print Sheet -->
+    <section class="navlog-paper" id="navlog-paper" aria-hidden="true"></section>
+
+    <footer class="footer navlog-footer">
+        <p class="navlog-disclaimer">For training and planning reference only. Always verify with official sources
+            before real-world flight.</p>
+        <p>Created by <a href="https://instagram.com/sanjaypopcorn" target="_blank" rel="noopener noreferrer">Sanjay
+                Singh</a> |
+            <a href="mailto:sanjay160403@gmail.com?subject=NavLog Calculator Inquiry">Contact</a>
+        </p>
+    </footer>
+
+    <script src="navlog.js"></script>
+</body>
+
+</html>
